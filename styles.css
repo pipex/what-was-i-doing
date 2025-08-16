@@ -1,0 +1,103 @@
+.taskpaper-content {
+    font-family: var(--font-monospace);
+    line-height: 1.6;
+}
+
+.taskpaper-item {
+    margin: 0.25em 0;
+}
+
+.taskpaper-project h3 {
+    color: var(--text-accent);
+    font-weight: bold;
+    margin: 0.5em 0 0.25em 0;
+    font-size: 1.1em;
+}
+
+.taskpaper-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+.taskpaper-task input[type="checkbox"] {
+    margin-top: 0.1em;
+    flex-shrink: 0;
+}
+
+.taskpaper-note {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.taskpaper-tag {
+    display: inline-block;
+    background: var(--tag-background);
+    color: var(--tag-color);
+    padding: 0.1em 0.3em;
+    border-radius: 0.25em;
+    font-size: 0.85em;
+    margin-left: 0.25em;
+    font-weight: 500;
+}
+
+.taskpaper-tag:hover {
+    background: var(--tag-background-hover);
+}
+
+.markdown-preview-view .taskpaper-content {
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 0.5em;
+    padding: 1em;
+    margin: 1em 0;
+}
+
+/* Live Preview Styles */
+.taskpaper-project-line {
+    font-weight: bold;
+    color: var(--text-accent);
+    font-size: 1.1em;
+}
+
+.taskpaper-task-line {
+    position: relative;
+}
+
+.taskpaper-note-line {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.taskpaper-checkbox {
+    margin-right: 0.5em;
+    cursor: pointer;
+}
+
+.taskpaper-tag-widget {
+    display: inline-block !important;
+    background: var(--tag-background) !important;
+    color: var(--tag-color) !important;
+    padding: 0.1em 0.3em !important;
+    border-radius: 0.25em !important;
+    font-size: 0.85em !important;
+    margin-left: 0.25em !important;
+    font-weight: 500 !important;
+}
+
+.taskpaper-project-widget {
+    color: var(--text-accent) !important;
+    font-weight: bold !important;
+    font-size: 1.1em !important;
+}
+
+/* Editor view specific */
+.cm-editor .taskpaper-project-line .cm-line {
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+.cm-editor .taskpaper-note-line .cm-line {
+    color: var(--text-muted);
+    font-style: italic;
+}

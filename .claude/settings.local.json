@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "WebFetch(domain:docs.obsidian.md)",
+      "WebSearch",
+      "WebFetch(domain:marcusolsson.github.io)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
