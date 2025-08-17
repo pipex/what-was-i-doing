@@ -1,101 +1,50 @@
-# Doing - TaskPaper Plugin for Obsidian
+# What was I doing. Simple single-file task management in Obsidian
 
-An Obsidian plugin that manages a single `Doing.md` file with TaskPaper format. The file renders beautifully in Obsidian with proper formatting, tag integration, and interactive task management.
+An Obsidian companion to Brett Terptstra's [doing CLI tool](https://github.com/ttscoff/doing). It allows to visualize and interact with the doing database file (in [TaskPaper](https://www.taskpaper.com/) format) from within Obsidian. It manages tag compatibility to make it easy to search terms within the Obsidian database.
 
-## Features
+> [WARNING!] this project was fully vibe coded on a couple of hours so expect it to be unstable. Make sure to backup your `doing` file to avoid data loss.
 
-- **Single File Management**: Focuses on managing one `Doing.md` file with TaskPaper format
-- **Auto-Creation**: Automatically creates `Doing.md` with proper structure if it doesn't exist
-- **TaskPaper Rendering**: Renders TaskPaper content beautifully in Obsidian reading view
-- **Interactive Tasks**: Click checkboxes to toggle task completion
-- **Tag Integration**: TaskPaper tags automatically integrate with Obsidian's tag database
-- **Date Support**: Visual date indicators for start, due, and completion dates
-- **Quick Commands**: Fast commands for opening the file and adding tasks
+## Quickstart
 
-## Default File Structure
+- Set the doing configuration (in `~/.config/doing/config.yml`) to store the `doing_file` somewhere within the obsidian folder. Remember to copy the file to the appropriate location.
 
-The plugin creates a `Doing.md` file with this structure:
-
-```
-# Doing
-
-Current:
-
-Next:
-
-Later:
-
-Done:
+```yml
+# config.yml
+# ...
+doing_file: '~/Documents/Obsidian/What was I doing.md'
+# ...
 ```
 
-## TaskPaper Format
-
-Use TaskPaper syntax in your Doing.md file:
-
-```
-# Doing
-
-Current:
-- Work on project proposal @work @due(2024-01-15)
-- Review code changes @dev @priority(high)
-
-Next:
-- Plan team meeting @work
-- Update documentation @docs
-
-Later:
-- Research new tools @research
-- Clean up old files @maintenance
-
-Done:
-- Fixed login bug @dev @done(2024-01-10)
-- Sent project update @work @done(2024-01-09)
-```
-
-## Commands
-
-- **Open Doing file**: Quickly open your Doing.md file
-- **Add new task**: Add a task directly to the Current section
-- **Toggle task done status**: Add/remove `@done` tag with current date
-- **Add tag to current line**: Interactively add TaskPaper tags
-- **Add due date**: Add `@due` tag with specified date
-
-## Settings
-
-- **Doing file path**: Configure the path to your Doing.md file (default: `Doing.md`)
-- **Auto-create Doing file**: Automatically create the file if it doesn't exist
-- **Add tags to database**: Integrate TaskPaper tags with Obsidian's tag system
-
-## TaskPaper Tags
-
-TaskPaper tags use the `@tag` or `@tag(value)` format:
-
-- `@priority(high)` - Priority tag with value
-- `@due(2024-01-15)` - Due date
-- `@start(2024-01-10)` - Start date  
-- `@done(2024-01-12)` - Completion date
-- `@context(work)` - Context tag
-- `@waiting` - Simple tag without value
-
-## Date Display
-
-Dates are rendered with visual indicators:
-- 📅 Start date (`@start`)
-- ⏰ Due date (`@due`)
-- ✅ Completion date (`@done`)
+- [Install](#installation) the plugin from community plugins in obsidian. You should see a new ribbon icon. Clicking it will open the configured file in reading mode with the rendered task list.
 
 ## Installation
 
-1. Copy plugin files to `.obsidian/plugins/taskpaper-obsidian/`
-2. Run `npm install && npm run build`
+### For Users
+
+1. Download the plugin from Obsidian Community Plugins
+2. Enable "What was I doing" in your plugin settings
+3. Configure the file path if needed (default: `'What was I doing.md'`)
+
+### Manual Installation
+
+1. Download the latest release
+2. Extract to `.obsidian/plugins/what-was-i-doing/`
 3. Enable the plugin in Obsidian settings
-4. Configure settings as needed
 
 ## Development
 
 ```bash
+# Install dependencies
 npm install
+
+# Development build (watch mode)
 npm run dev
+
+# Production build (minified)
+npm run build
+
+# Type checking only
+npm run check
 ```
 
 ## License

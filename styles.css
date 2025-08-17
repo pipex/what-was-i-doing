@@ -101,3 +101,21 @@
     color: var(--text-muted);
     font-style: italic;
 }
+
+/* Hide the default file title when TaskPaper content is rendered */
+.markdown-preview-view:has(.taskpaper-content) .markdown-preview-sizer > div:first-child h1:first-child {
+    display: none;
+}
+
+/* Alternative approach if :has() is not supported */
+.taskpaper-file-view .view-header {
+    display: none;
+}
+
+.taskpaper-file-view .markdown-preview-view .markdown-preview-sizer > div:first-child {
+    margin-top: 0;
+}
+
+.taskpaper-file-view .markdown-preview-view .markdown-preview-sizer > div:first-child > *:first-child {
+    display: none;
+}

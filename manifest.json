@@ -1,9 +1,9 @@
 {
-	"id": "doing-taskpaper",
-	"name": "Doing - TaskPaper",
-	"version": "1.0.0",
+	"id": "what-was-i-doing",
+	"name": "What was I doing",
+	"version": "0.1.0",
 	"minAppVersion": "0.15.0",
-	"description": "Manage a single Doing.md file with TaskPaper format and proper Obsidian rendering",
+	"description": "Manage a single 'What was I doing.md' file with TaskPaper format and proper Obsidian rendering",
 	"author": "Your Name",
 	"authorUrl": "",
 	"fundingUrl": "",
