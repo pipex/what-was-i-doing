@@ -118,13 +118,13 @@ function renderAsMarkdown(taskPaper: Document): string {
 	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 	const yesterday = new Date(today);
 	yesterday.setDate(yesterday.getDate() - 1);
-	const lastWeekStart = new Date(today);
-	lastWeekStart.setDate(lastWeekStart.getDate() - 7);
+	const thisWeekStart = new Date(today);
+	thisWeekStart.setDate(thisWeekStart.getDate() - 7);
 
 	const sections = {
 		today: [] as Task[],
 		yesterday: [] as Task[],
-		lastWeek: [] as Task[],
+		thisWeek: [] as Task[],
 		before: [] as Task[],
 	};
 
@@ -140,8 +140,8 @@ function renderAsMarkdown(taskPaper: Document): string {
 			sections.today.push(task);
 		} else if (taskDate.getTime() === yesterday.getTime()) {
 			sections.yesterday.push(task);
-		} else if (taskDate >= lastWeekStart) {
-			sections.lastWeek.push(task);
+		} else if (taskDate >= thisWeekStart) {
+			sections.thisWeek.push(task);
 		} else {
 			sections.before.push(task);
 		}
@@ -169,7 +169,7 @@ function renderAsMarkdown(taskPaper: Document): string {
 	const markdown = [
 		renderSection('Today', sections.today),
 		renderSection('Yesterday', sections.yesterday),
-		renderSection('Last Week', sections.lastWeek),
+		renderSection('This Week', sections.thisWeek),
 		renderSection('Before', sections.before),
 	]
 		.filter((section) => section)
