@@ -1,0 +1,41 @@
+{
+	"name": "what-was-i-doing",
+	"version": "0.1.0",
+	"description": "An Obsidian companion to Brett Terptstra's doing CLI tool",
+	"homepage": "https://github.com/pipex/what-was-i-doing#readme",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"version": "node version-bump.mjs && git add manifest.json versions.json"
+	},
+	"keywords": [
+		"obsidian",
+		"plugin",
+		"taskpaper",
+		"tasks",
+		"productivity",
+		"todo",
+		"notes"
+	],
+	"author": "Felipe Lalanne <felipe@lalanne.cl>",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pipex/what-was-i-doing.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pipex/what-was-i-doing/issues"
+	},
+	"private": true,
+	"devDependencies": {
+		"@types/node": "^16.11.6",
+		"@typescript-eslint/eslint-plugin": "5.29.0",
+		"@typescript-eslint/parser": "5.29.0",
+		"builtin-modules": "3.3.0",
+		"esbuild": "0.17.3",
+		"obsidian": "latest",
+		"tslib": "2.4.0",
+		"typescript": "4.7.4"
+	}
+}

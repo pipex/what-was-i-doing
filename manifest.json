@@ -1,0 +1,11 @@
+{
+	"id": "what-was-i-doing",
+	"name": "What was I doing",
+	"version": "0.1.0",
+	"minAppVersion": "0.15.0",
+	"description": "An Obsidian companion to Brett Terptstra's doing CLI tool",
+	"author": "Felipe Lalanne",
+	"authorUrl": "https://github.com/pipex",
+	"fundingUrl": "",
+	"isDesktopOnly": false
+}
