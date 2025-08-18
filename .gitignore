@@ -45,3 +45,6 @@ jspm_packages/
 
 # NPM ignore file
 .npmignore
+
+# Obsidian plugin configuration
+data.json

@@ -1,4 +1,10 @@
-import { App, MarkdownRenderChild, MarkdownRenderer } from 'obsidian';
+import {
+  App,
+  MarkdownRenderChild,
+  MarkdownRenderer,
+  Notice,
+  TFile,
+} from 'obsidian';
 
 interface Tag {
   name: string;
@@ -90,7 +96,11 @@ function parseTask(content: string): Task {
       if (tagName === 'done' && meta) {
         const dateMatch = meta.match(TASK_DATE_REGEX);
         if (dateMatch) {
-          finishedAt = new Date(dateMatch[1]);
+          if (dateMatch[2]) {
+            finishedAt = new Date(`${dateMatch[1]}T${dateMatch[2]}:00`);
+          } else {
+            finishedAt = new Date(dateMatch[1]);
+          }
         }
         return '';
         // if the tag has metadata, this is a special tag, so remove it
@@ -151,7 +161,11 @@ function renderAsMarkdown(taskPaper: Document): string {
       const checkbox = task.finishedAt ? '- [x]' : '- [ ]';
       section += `${checkbox} ${task.description}\n`;
       if (task.note) {
-        section += `> ${task.note}\n`;
+        const noteText = task.note
+          .split('\n')
+          .map((line) => `> ${line}`)
+          .join('\n');
+        section += noteText + '\n';
       }
       section += '\n';
     }
@@ -267,9 +281,87 @@ export class TaskPaper extends MarkdownRenderChild {
         this.containerEl,
         this.sourcePath,
         this,
-      );
+      ).then(() => {
+        // Add decorations after markdown is rendered
+        this.addTaskDecorations();
+      });
     } catch (error) {
       console.error('Error rendering TaskPaper content:', error);
     }
+  }
+
+  private addTaskDecorations() {
+    const checkboxes = this.containerEl.querySelectorAll(
+      'input[type="checkbox"]',
+    );
+    const tasks = this.document.tasks;
+
+    // Add class to blockquotes to prevent strikethrough
+    const blockquotes = this.containerEl.querySelectorAll('li blockquote');
+    blockquotes.forEach((blockquote) => {
+      blockquote.classList.add('task-note');
+    });
+
+    checkboxes.forEach((checkbox: HTMLInputElement, index) => {
+      if (index < tasks.length) {
+        const task = tasks[index];
+
+        // Add task ID as data attribute
+        checkbox.setAttribute('data-task-id', task.id);
+
+        const checkboxContainer = checkbox.parentNode;
+        if (checkboxContainer) {
+          // Add date decoration at the beginning
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'task-date';
+          dateSpan.textContent = this.formatTaskTime(task.createdAt);
+
+          // Insert after checkbox
+          const textNode = checkbox.nextSibling;
+          if (textNode) {
+            checkboxContainer.insertBefore(dateSpan, textNode);
+
+            // Add duration decoration right after task text if task is completed
+            if (task.finishedAt) {
+              const durationSpan = document.createElement('span');
+              durationSpan.className = 'task-duration';
+              durationSpan.textContent = ` (${this.calculateDuration(task.createdAt, task.finishedAt)})`;
+              checkboxContainer.insertBefore(durationSpan, textNode);
+            }
+            checkboxContainer.insertBefore(
+              document.createTextNode(' | '),
+              textNode,
+            );
+          }
+        }
+      }
+    });
+  }
+
+  private formatTaskTime(date: Date): string {
+    return (
+      date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }) +
+      ' ' +
+      date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      })
+    );
+  }
+
+  private calculateDuration(createdAt: Date, finishedAt: Date): string {
+    const durationMs = finishedAt.getTime() - createdAt.getTime();
+    const hours = Math.floor(durationMs / (1000 * 60 * 60));
+    const minutes = Math.floor((durationMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m`;
   }
 }
