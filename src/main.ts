@@ -5,59 +5,22 @@ import {
 	PluginSettingTab,
 	Setting,
 	TFile,
-	MarkdownRenderer,
 	MarkdownView,
-	MarkdownRenderChild,
 } from 'obsidian';
 import * as path from 'path';
-import { TaskPaperToMarkdownProcessor } from './taskpaper-processor';
+import { TaskPaper } from './taskpaper';
 
 interface WwidSettings {
 	doingFilePath: string;
 	autoCreateDoingFile: boolean;
+	showArchived: boolean;
 }
 
 const DEFAULT_SETTINGS: WwidSettings = {
 	doingFilePath: 'What was I doing.md',
 	autoCreateDoingFile: true,
+	showArchived: false,
 };
-
-class TaskPaperRenderChild extends MarkdownRenderChild {
-	private app: App;
-	private content: string;
-	private sourcePath: string;
-	private taskpaperProcessor = new TaskPaperToMarkdownProcessor();
-
-	constructor(
-		containerEl: HTMLElement,
-		app: App,
-		content: string,
-		sourcePath: string,
-	) {
-		super(containerEl);
-		this.app = app;
-		this.content = content;
-		this.sourcePath = sourcePath;
-	}
-
-	onload() {
-		try {
-			const markdown = this.taskpaperProcessor.process(this.content);
-
-			if (markdown.length > 0) {
-				MarkdownRenderer.render(
-					this.app,
-					markdown,
-					this.containerEl,
-					this.sourcePath,
-					this,
-				);
-			}
-		} catch (error) {
-			console.error('Error rendering TaskPaper content:', error);
-		}
-	}
-}
 
 export default class WwidPlugin extends Plugin {
 	settings: WwidSettings;
@@ -128,11 +91,12 @@ export default class WwidPlugin extends Plugin {
 					el.appendChild(container);
 
 					ctx.addChild(
-						new TaskPaperRenderChild(
-							container,
+						new TaskPaper(
 							this.app,
+							container,
 							rawContent,
 							ctx.sourcePath,
+							this.settings.showArchived,
 						),
 					);
 				} catch (error) {
@@ -210,6 +174,18 @@ class WwidSettingTab extends PluginSettingTab {
 					.setValue(this.plugin.settings.autoCreateDoingFile)
 					.onChange(async (value) => {
 						this.plugin.settings.autoCreateDoingFile = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Show archived')
+			.setDesc('Show archived tasks')
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.showArchived)
+					.onChange(async (value) => {
+						this.plugin.settings.showArchived = value;
 						await this.plugin.saveSettings();
 					}),
 			);
